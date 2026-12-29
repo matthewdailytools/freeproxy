@@ -18,3 +18,8 @@ http vakhov vakhov/fresh-proxy-list/master/http.txt
 http clarketm clarketm/proxy-list/master/proxy-list-raw.txt
 http ShiftyTR ShiftyTR/Proxy-List/master/http.txt
 http proxy4parsing proxy4parsing/proxy-list/main/http.txt
+mixed auto-sunny9577-proxy-scraper-mixed sunny9577/proxy-scraper/master/proxies.txt
+http auto-Argh94-Proxy-List-http Argh94/Proxy-List/main/HTTP.txt
+http auto-ProxyScraper-ProxyScraper-http ProxyScraper/ProxyScraper/main/http.txt
+http auto-Vann-Dev-proxy-list-http Vann-Dev/proxy-list/main/proxies/http.txt
+mixed auto-hproxy-com-free-proxy-list-mixed hproxy-com/free-proxy-list/main/all.txt
