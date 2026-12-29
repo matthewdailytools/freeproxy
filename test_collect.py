@@ -22,3 +22,24 @@ class Checks(unittest.TestCase):
         self.assertEqual(probe(proxy)["proxy"], proxy)
         run.side_effect = TimeoutExpired("curl", 10)
         self.assertIsNone(probe(proxy))
+
+    def test_subscriptions(self):
+        from collect import parse_feed
+        import base64
+        raw = b"vless://demo#test name\nss://demo\nTuic://demo\ncustom+udp://demo\nss://demo\n127.0.0.1:80"
+        expected = {"vless://demo#test name", "ss://demo", "tuic://demo", "custom+udp://demo"}
+        self.assertEqual(parse_feed(raw), expected)
+        self.assertEqual(parse_feed(base64.b64encode(raw)), expected)
+        self.assertIsNone(normalize("vless://demo"))
+        self.assertEqual(normalize("https://8.8.8.8:443"), "https://8.8.8.8:443")
+
+    def test_groups(self):
+        import tempfile
+        from pathlib import Path
+        from collect import save_group
+        with tempfile.TemporaryDirectory() as root:
+            out = Path(root)
+            self.assertEqual(save_group(out, "untested", {"ss://demo"}), {"ss": 1})
+            save_group(out, "untested", set())
+            self.assertFalse((out/"untested/protocol-ss.txt").exists())
+            self.assertEqual((out/"untested/all.txt").read_text(), "")
