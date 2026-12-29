@@ -15,7 +15,7 @@
 | [SOCKS5](https://raw.githubusercontent.com/matthewdailytools/freeproxy/main/data/socks5.txt) | SOCKS5 |
 | [JSON 检测报告](https://raw.githubusercontent.com/matthewdailytools/freeproxy/main/data/results.json) | UTC 完成时间、各来源数量、去重总数、抽测数、通过数及逐条毫秒耗时 |
 
-首次成功后生成文件。来源为 [Proxifly](https://github.com/proxifly/free-proxy-list)、[OpenProxyList](https://github.com/roosterkid/openproxylist)、[Pawdroid](https://github.com/Pawdroid/Free-servers)、[V2RayAggregator](https://github.com/mahdibland/V2RayAggregator) 和 [TheSpeedX](https://github.com/TheSpeedX/PROXY-List)。支持明文和 Base64 订阅，按完整链接去重。自动按 URI 协议名归档，包括 VLESS、VMess、SS、SSR、Trojan、Hysteria2、TUIC 等。具体以当日来源为准。未测试和失败目录均按 protocol-协议名.txt 分组。未测试链接未经配置校验，可能含不可信参数，请勿直接批量导入。不解析 YAML、JSON 配置文件或无协议名的非标准订阅。裸 IPv4:端口视为 HTTP。仅对 HTTP、HTTPS、SOCKS4、SOCKS5 的公网 IPv4 简单地址进行检测，每种协议随机抽测最多 200 条，并发 12。来源获取失败时 JSON 对应值为 null。全部来源无数据时工作流报错并保留上次结果。若有数据但零通过，则通过列表为空，仍发布未测试和失败列表，请检查时间。
+首次成功后生成文件。目前接入 16 个项目的 20 个[公开来源](sources.txt)，每日并发拉取，单个来源失败不影响其余来源。每行依次填写裸地址默认协议、唯一名称、GitHub Raw 路径。mixed 表示混合订阅。报告中 sources 逐项列出解析后的数量，0 表示没有可识别条目。支持明文和 Base64 订阅，按完整链接去重。自动按 URI 协议名归档，包括 VLESS、VMess、SS、SSR、Trojan、Hysteria2、TUIC 等。具体以当日来源为准。未测试和失败目录均按 protocol-协议名.txt 分组。未测试链接未经配置校验，可能含不可信参数，请勿直接批量导入。不解析 YAML、JSON 配置文件或无协议名的非标准订阅。裸 IPv4:端口按来源协议处理，混合源默认 HTTP。仅对 HTTP、HTTPS、SOCKS4、SOCKS5 的公网 IPv4 简单地址进行检测，每种协议随机抽测最多 200 条，并发 12。来源获取失败时 JSON 对应值为 null。全部来源无数据时工作流报错并保留上次结果。若有数据但零通过，则通过列表为空，仍发布未测试和失败列表，请检查时间。
 
 检测使用 curl 经代理访问 https://example.com/，启用证书校验，要求 8 秒内返回 HTTP 200 和预期页面标题。耗时包含连接和页面请求，仅代表当次运行环境。未验证匿名性、持续可用性或运营方授权。仅使用获准访问的代理，避免传输账号、密钥及私人数据。
 

@@ -10,13 +10,8 @@ import subprocess
 import time
 import urllib.request
 
-SOURCES = {
-    "V2RayAggregator": "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt",
-    "OpenProxyList": "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_RAW.txt",
-    "Pawdroid": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
-    "Proxifly": "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/all/data.txt",
-    "TheSpeedX": "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt",
-}
+SOURCES = [line.split() for line in Path(__file__).with_name("sources.txt").read_text().splitlines()
+           if line.strip() and not line.startswith("#")]
 KINDS = ("http", "https", "socks4", "socks5")
 TARGET = "https://example.com/"
 
@@ -49,7 +44,7 @@ def probe(proxy):
         return {"proxy": proxy, "elapsed_ms": round(1000 * (time.monotonic() - start))}
 
 
-def parse_feed(raw):
+def parse_feed(raw, default="mixed"):
     if b"://" not in raw and b":" not in raw:
         compact = b"".join(raw.split())
         try:
@@ -59,11 +54,15 @@ def parse_feed(raw):
     entries = set()
     for line in raw.decode("utf-8-sig", errors="replace").splitlines():
         line = line.strip()
+        if default != "mixed" and "://" not in line:
+            line = default + "://" + line
         normalized = normalize(line)
         if normalized:
             entries.add(normalized)
         elif re.fullmatch(r"[a-zA-Z][a-zA-Z0-9+.-]{0,39}://[^\s]+(?:#.*)?", line) and len(line) <= 16384:
             kind, payload = line.split("://", 1)
+            if kind.lower() in KINDS and not re.match(r"^(?:[^/]+@)?(?:[a-zA-Z0-9.-]+|\[[a-fA-F0-9:]+\]):[0-9]{1,5}(?:[/?#]|$)", payload):
+                continue
             if kind.lower() in KINDS and re.fullmatch(r"[0-9.]+:[0-9]+", payload):
                 continue
             entries.add(kind.lower() + "://" + payload)
@@ -84,21 +83,26 @@ def save_group(out, name, entries):
     return {kind: len(values) for kind, values in groups.items()}
 
 
+def fetch(source):
+    default, name, path = source
+    try:
+        with urllib.request.urlopen("https://raw.githubusercontent.com/" + path, timeout=25) as stream:
+            raw = stream.read(8000001)
+            if len(raw) > 8000000:
+                raise OSError("Source too large")
+            return name, parse_feed(raw, default)
+    except OSError as error:
+        print(name, type(error).__name__)
+        return name, None
+
+
 def main():
     candidates = set()
     sources = {}
-    for name, url in SOURCES.items():
-        try:
-            with urllib.request.urlopen(url, timeout=25) as stream:
-                raw = stream.read(8000001)
-                if len(raw) > 8000000:
-                    raise OSError("Source too large")
-                entries = parse_feed(raw)
-            sources[name] = len(entries)
-            candidates.update(entries)
-        except OSError as error:
-            sources[name] = None
-            print(name, type(error).__name__)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+        for name, entries in pool.map(fetch, SOURCES):
+            sources[name] = None if entries is None else len(entries)
+            candidates.update(entries or ())
     if not candidates:
         raise SystemExit("No candidates from either source")
     checked = []

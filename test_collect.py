@@ -43,3 +43,9 @@ class Checks(unittest.TestCase):
             save_group(out, "untested", set())
             self.assertFalse((out/"untested/protocol-ss.txt").exists())
             self.assertEqual((out/"untested/all.txt").read_text(), "")
+
+    def test_source_types(self):
+        from collect import parse_feed, SOURCES
+        self.assertEqual(len(SOURCES), len({name for kind, name, path in SOURCES}))
+        self.assertEqual(parse_feed(b"8.8.8.8:1080", "socks4"), {"socks4://8.8.8.8:1080"})
+        self.assertFalse(parse_feed(b"https://example.com/news"))

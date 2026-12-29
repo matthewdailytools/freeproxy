@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - collect.py
+      - sources.txt
       - test_collect.py
       - .github/workflows/daily.yml
     branches: [main]
