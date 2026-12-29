@@ -1,0 +1,34 @@
+name: Daily proxy check
+on:
+  schedule:
+    - cron: '23 22 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - collect.py
+      - test_collect.py
+      - .github/workflows/daily.yml
+    branches: [main]
+permissions:
+  contents: write
+concurrency: daily-proxies
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest -v
+      - run: python3 -B collect.py
+      - name: Publish verified lists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data
+          git diff --cached --quiet && exit 0
+          git commit -m "Update proxy checks $(date -u +%F)"
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:main
