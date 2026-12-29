@@ -1,0 +1,262 @@
+{
+  "finished_utc": "2026-12-29T10:02:06.618653+00:00",
+  "sources": {
+    "V2RayAggregator": 4245,
+    "OpenProxyList": 150,
+    "Pawdroid": 13,
+    "Proxifly": 13944,
+    "TheSpeedX": 2340
+  },
+  "unique": 19440,
+  "tested": 800,
+  "passed": 57,
+  "target": "https://example.com/",
+  "untested": {
+    "http": 6031,
+    "https": 333,
+    "hysteria2": 1,
+    "socks4": 329,
+    "socks5": 7666,
+    "ss": 2177,
+    "ssr": 57,
+    "trojan": 410,
+    "vless": 29,
+    "vmess": 1607
+  },
+  "failed": {
+    "http": 193,
+    "https": 200,
+    "socks4": 154,
+    "socks5": 196
+  },
+  "results": [
+    {
+      "proxy": "http://98.94.14.234:43537",
+      "elapsed_ms": 587
+    },
+    {
+      "proxy": "socks4://200.70.56.84:1080",
+      "elapsed_ms": 859
+    },
+    {
+      "proxy": "socks4://109.166.207.162:3629",
+      "elapsed_ms": 874
+    },
+    {
+      "proxy": "socks4://171.247.98.145:1080",
+      "elapsed_ms": 1042
+    },
+    {
+      "proxy": "http://203.114.227.65:8080",
+      "elapsed_ms": 1272
+    },
+    {
+      "proxy": "socks4://81.16.9.222:3629",
+      "elapsed_ms": 1329
+    },
+    {
+      "proxy": "socks4://202.5.38.121:1080",
+      "elapsed_ms": 1394
+    },
+    {
+      "proxy": "socks4://103.210.29.193:31433",
+      "elapsed_ms": 1483
+    },
+    {
+      "proxy": "socks4://115.85.86.114:5678",
+      "elapsed_ms": 1483
+    },
+    {
+      "proxy": "socks4://103.87.46.62:1080",
+      "elapsed_ms": 1501
+    },
+    {
+      "proxy": "socks4://124.41.226.10:1080",
+      "elapsed_ms": 1552
+    },
+    {
+      "proxy": "socks4://189.202.204.53:1080",
+      "elapsed_ms": 1591
+    },
+    {
+      "proxy": "socks4://183.89.217.91:4153",
+      "elapsed_ms": 1611
+    },
+    {
+      "proxy": "http://49.249.79.33:8080",
+      "elapsed_ms": 1612
+    },
+    {
+      "proxy": "socks4://200.192.236.242:1080",
+      "elapsed_ms": 1623
+    },
+    {
+      "proxy": "socks4://103.88.204.70:1080",
+      "elapsed_ms": 1643
+    },
+    {
+      "proxy": "socks4://1.179.151.165:31948",
+      "elapsed_ms": 1646
+    },
+    {
+      "proxy": "socks4://58.65.167.165:4145",
+      "elapsed_ms": 1665
+    },
+    {
+      "proxy": "socks4://200.196.63.134:4145",
+      "elapsed_ms": 1667
+    },
+    {
+      "proxy": "socks4://202.166.196.105:48293",
+      "elapsed_ms": 1681
+    },
+    {
+      "proxy": "socks4://212.92.204.54:1080",
+      "elapsed_ms": 1743
+    },
+    {
+      "proxy": "socks4://46.160.89.114:1080",
+      "elapsed_ms": 1801
+    },
+    {
+      "proxy": "socks4://116.212.156.72:1080",
+      "elapsed_ms": 1821
+    },
+    {
+      "proxy": "socks4://36.95.245.81:5678",
+      "elapsed_ms": 2162
+    },
+    {
+      "proxy": "socks4://185.32.4.126:4153",
+      "elapsed_ms": 2233
+    },
+    {
+      "proxy": "socks4://203.6.208.185:1080",
+      "elapsed_ms": 2416
+    },
+    {
+      "proxy": "socks4://93.118.135.176:1080",
+      "elapsed_ms": 2458
+    },
+    {
+      "proxy": "socks4://103.136.160.105:1080",
+      "elapsed_ms": 2537
+    },
+    {
+      "proxy": "socks4://103.135.222.186:1080",
+      "elapsed_ms": 2601
+    },
+    {
+      "proxy": "socks4://203.189.159.241:1080",
+      "elapsed_ms": 2703
+    },
+    {
+      "proxy": "socks4://103.162.196.117:5678",
+      "elapsed_ms": 2864
+    },
+    {
+      "proxy": "http://138.185.190.149:8080",
+      "elapsed_ms": 2932
+    },
+    {
+      "proxy": "socks4://83.143.24.29:5678",
+      "elapsed_ms": 3414
+    },
+    {
+      "proxy": "socks4://202.79.35.12:1080",
+      "elapsed_ms": 3503
+    },
+    {
+      "proxy": "socks5://110.76.144.112:1080",
+      "elapsed_ms": 3523
+    },
+    {
+      "proxy": "socks4://203.190.113.32:1080",
+      "elapsed_ms": 3577
+    },
+    {
+      "proxy": "socks4://110.77.135.70:4145",
+      "elapsed_ms": 3647
+    },
+    {
+      "proxy": "socks4://103.197.242.106:1080",
+      "elapsed_ms": 3710
+    },
+    {
+      "proxy": "http://165.101.102.25:8088",
+      "elapsed_ms": 3738
+    },
+    {
+      "proxy": "socks4://196.0.111.186:46048",
+      "elapsed_ms": 3814
+    },
+    {
+      "proxy": "socks4://187.85.150.54:5432",
+      "elapsed_ms": 3857
+    },
+    {
+      "proxy": "socks4://213.149.154.213:5678",
+      "elapsed_ms": 3864
+    },
+    {
+      "proxy": "socks4://200.105.192.6:5678",
+      "elapsed_ms": 4030
+    },
+    {
+      "proxy": "http://103.155.196.161:8181",
+      "elapsed_ms": 4078
+    },
+    {
+      "proxy": "socks4://187.251.238.214:1080",
+      "elapsed_ms": 4102
+    },
+    {
+      "proxy": "socks5://177.99.218.187:1080",
+      "elapsed_ms": 4206
+    },
+    {
+      "proxy": "socks5://47.247.130.154:1080",
+      "elapsed_ms": 4279
+    },
+    {
+      "proxy": "socks4://115.79.27.18:1080",
+      "elapsed_ms": 4423
+    },
+    {
+      "proxy": "socks4://198.12.33.248:1080",
+      "elapsed_ms": 4424
+    },
+    {
+      "proxy": "socks4://103.168.181.161:1080",
+      "elapsed_ms": 4463
+    },
+    {
+      "proxy": "socks4://103.151.226.11:12",
+      "elapsed_ms": 4530
+    },
+    {
+      "proxy": "socks4://14.251.2.3:4153",
+      "elapsed_ms": 4711
+    },
+    {
+      "proxy": "socks4://190.104.8.142:14888",
+      "elapsed_ms": 5018
+    },
+    {
+      "proxy": "socks4://102.38.24.77:1080",
+      "elapsed_ms": 5031
+    },
+    {
+      "proxy": "http://41.139.179.149:8090",
+      "elapsed_ms": 5045
+    },
+    {
+      "proxy": "socks5://195.95.151.12:1080",
+      "elapsed_ms": 5056
+    },
+    {
+      "proxy": "socks4://129.205.244.158:1080",
+      "elapsed_ms": 5420
+    }
+  ]
+}
