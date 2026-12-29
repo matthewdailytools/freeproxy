@@ -1,0 +1,38 @@
+name: Weekly source discovery
+on:
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - discover.py
+      - test_discover.py
+      - .github/workflows/weekly.yml
+permissions:
+  contents: write
+concurrency: daily-proxies
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - run: python3 -B -m unittest -v
+      - name: Discover and validate feeds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B discover.py
+      - name: Publish new sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- sources.txt
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Add verified public feeds $(date -u +%F)"
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:main
